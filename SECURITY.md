@@ -86,6 +86,7 @@ A large quantum computer would break today's public-key cryptography (ECDSA, RSA
 
 - **Encrypted connections:** assetclaw.xyz is served through Cloudflare with hybrid post-quantum key exchange (X25519 + ML-KEM-768) for browsers that support it. Our servers run Node.js 22 (OpenSSL 3.5) and offer the same hybrid key exchange on their own connections to databases, RPC providers and other services. This protects against traffic being recorded today and decrypted later.
 - **Data and secrets:** bot wallet keys are encrypted with AES-256-GCM, and API keys, signed links and tokens use 256-bit random values, SHA-256 and HMAC-SHA256, all of which keep a safe margin against quantum attacks.
+- **Signed data:** Markets API responses are signed with Ed25519, and with the post-quantum **ML-DSA-65** (NIST FIPS 204) on request. The Genesis 625 holder check is always signed with both, so partners can keep proof that stays verifiable after quantum computers arrive.
 - **Wallet signatures:** connecting a wallet, signing for an API key and every on-chain transaction use ECDSA (secp256k1). This is how Asset Chain and every EVM blockchain work, and it is **not** quantum-safe. It will change only when Asset Chain and Ethereum adopt post-quantum accounts; AssetClaw will follow when they do.
 
 ## Third parties
