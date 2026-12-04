@@ -14,7 +14,7 @@ The only official website is **assetclaw.xyz**. AssetClaw never sends the first 
 
 Please report security issues privately. **Do not open a public issue.**
 
-- Email: assetclawofficial@gmail.com
+- Email: assetclawlabs@gmail.com
 - Or contact an admin through the official channels listed on assetclaw.xyz
 
 Please include:
