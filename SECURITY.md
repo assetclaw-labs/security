@@ -28,7 +28,7 @@ We aim to acknowledge reports promptly and will keep you updated on the fix. We 
 ## Your wallet and keys
 
 - **Website: non-custodial.** You connect your own wallet and sign every transaction yourself. AssetClaw never holds your keys or your funds.
-- **Telegram bot:** the bot creates a wallet for you. You can export the key at any time, protected by your export password, and use it in any standard wallet. You are never locked in.
+- **Telegram bot: custodial.** The bot creates and holds a wallet for you so it can trade on your behalf (including TP/SL and other automatic orders). You can export the key at any time, protected by your Wallet Password, and use it in any standard wallet. You are never locked in.
 
 ## Website and backend
 
@@ -38,7 +38,11 @@ We aim to acknowledge reports promptly and will keep you updated on the fix. We 
 - the funds going to your own wallet on the destination chain;
 - the fee going to the AssetClaw treasury, at no more than 1%.
 
-If anything does not match, the website stops with a safety message and never asks your wallet to sign.
+If anything does not match, the website stops with a safety message and never asks your wallet to sign. Bridge approvals are for the exact amount you bridge, never unlimited.
+
+**Robinhood route (Relay).** Each Relay transaction must pay out to your own wallet, and an approval to a plain wallet address is always refused. Contract addresses are also compared with Relay's own published list, fetched directly from Relay rather than through our servers.
+
+**Markets payments and sign-ins.** The treasury address, the accepted stablecoins and the price limits come from the website's own copy, not from the server's answer, and the site only asks you to sign AssetClaw Markets messages for your connected wallet.
 
 **Claims and statistics are verified on-chain.** A claim is reported to Asset Chain only after the backend confirms on-chain that it really happened. Bridge volume is only counted after the transaction is checked on-chain.
 
@@ -78,7 +82,15 @@ If anything does not match, the website stops with a safety message and never as
 
 **Signed bridge links.** "Bridge to Asset Chain" links sent by the bot carry an expiry and a 256-bit HMAC-SHA256 signature. The website verifies the link before showing a bot wallet as the receiver, so nobody can forge a link that swaps in their own address.
 
-**Secrets.** The master encryption key and other secrets live in environment configuration, never in source control or logs.
+**Wallet Password.** Withdraw and key export need your Wallet Password, stored only as a slow, salted hash (scrypt). Repeated wrong tries lock Withdraw, Export and trading for a while. An exported key deletes itself from the chat after 60 seconds.
+
+**Trade lock after a break.** If you haven't used the bot for a while, your first trade (or new automatic order) asks for your Wallet Password. This stops someone who gets into your Telegram account from spending your balance. Orders you already set keep running.
+
+**Security alerts.** The bot sends you a separate alert when your key is exported, trading is unlocked, your password is locked after wrong tries, or a withdrawal is sent, with steps to take if it wasn't you.
+
+**Emergency pause and outflow monitoring.** Withdrawals are monitored, and unusual activity alerts the AssetClaw team, who can pause all trading, withdrawals and bridge sends at once. Your orders wait during a pause; none are cancelled.
+
+**Secrets and data.** The master encryption key and other secrets live in environment configuration, never in source control or logs; error logs never include what you typed. The bot and the backend each use their own database login with only the access they need, and the database is backed up every night, encrypted with a key kept offline.
 
 ## Post-quantum readiness
 
@@ -100,6 +112,6 @@ AssetClaw builds on infrastructure we do not control. We cannot guarantee their 
 
 ## Reviews
 
-We run regular internal security reviews of the website, backend and bot, covering transaction building and signing, wallet handling, access control, secrets and endpoints. An internal review was completed on 28 October 2026, and its findings were fixed or tracked before the Genesis 625 launch. A cryptography review on 4 December 2026 moved our servers to post-quantum key exchange, lengthened API keys and signed links to 256 bits, and confirmed the remaining public-key exposure is limited to blockchain wallet signatures (see above).
+We run regular internal security reviews of the website, backend and bot, covering transaction building and signing, wallet handling, access control, secrets and endpoints. An internal review was completed on 28 October 2026, and its findings were fixed or tracked before the Genesis 625 launch. A cryptography review on 4 December 2026 moved our servers to post-quantum key exchange, lengthened API keys and signed links to 256 bits, and confirmed the remaining public-key exposure is limited to blockchain wallet signatures (see above). A bot and infrastructure review on 4–5 December 2026 added the trade lock, security alerts, the emergency pause, encrypted backups and least-privilege database access, and a website review on 6 December 2026 checked every transaction and message the website asks users to sign.
 
 This document describes our practices. It is not a warranty, and it is not a substitute for a formal third-party audit. Trading and bridging digital assets carries risk, including total loss.
