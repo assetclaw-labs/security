@@ -28,6 +28,7 @@ We aim to acknowledge reports promptly and will keep you updated on the fix. We 
 ## Your wallet and keys
 
 - **Website: non-custodial.** You connect your own wallet and sign every transaction yourself. AssetClaw never holds your keys or your funds.
+- **Bridging with your bot wallet on the website.** Opened from the Telegram bot, the bridge on app.assetclaw.xyz can use your bot wallet instead (RWA Native and Standard routes). The page never sees or signs with the key: it asks the bot's server, which plans, checks, sends and claims with the same engine as the bot's in-chat bridge. Sign-in uses a one-time link from the bot (valid 10 minutes, kept only in that browser tab, ending after an hour without use); you get a Telegram alert each time, with a button to sign out everywhere.
 - **Telegram bot: custodial.** The bot creates and holds a wallet for you so it can trade on your behalf (including TP/SL and other automatic orders). You can export the key at any time, protected by your Wallet Password, and use it in any standard wallet. You are never locked in.
 
 ## Website and backend
