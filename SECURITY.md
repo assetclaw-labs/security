@@ -73,7 +73,7 @@ If anything does not match, the website stops with a safety message and never as
 
 ## Telegram bot
 
-**Wallet key protection.** Each wallet key is encrypted (AES-256-GCM) with its own random data key, and that data key is locked by a separate key vault on Cloudflare that only the running bot can ask. While the move to the vault settles, an older encrypted copy of each key, protected by the bot's own server secret, is kept as a fallback; it will be removed later. Keys are decrypted only in memory, at the moment a transaction is signed, and are never stored or logged in plain text. Your Wallet Password guards export, withdrawals and trading after a break; it does not encrypt the key.
+**Wallet key protection.** Each wallet key is encrypted (AES-256-GCM) with its own random data key, and that data key is locked by a separate key vault on Cloudflare that only the running bot can ask. There is no other copy of the key, so a leak of the bot's server or database alone opens no wallet. If the vault can't be reached, trading, withdrawals and export wait until it is back. Keys are decrypted only in memory, at the moment a transaction is signed, and are never stored or logged in plain text. Your Wallet Password guards export, withdrawals and trading after a break; it does not encrypt the key.
 
 **Transaction safety.** Swaps go only through a fixed, trusted on-chain router. Slippage is capped (0.5%, 1% or 3%), every trade enforces a minimum output, and every transaction carries a short deadline so it cannot be executed late.
 
