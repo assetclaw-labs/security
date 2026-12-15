@@ -29,7 +29,7 @@ We aim to acknowledge reports promptly and will keep you updated on the fix. We 
 
 - **Website: non-custodial.** You connect your own wallet and sign every transaction yourself. AssetClaw never holds your keys or your funds.
 - **Bridging with your bot wallet on the website.** Opened from the Telegram bot, the bridge on app.assetclaw.xyz can use your bot wallet instead (RWA Native and Standard routes). The page never sees or signs with the key: it asks the bot's server, which plans, checks, sends and claims with the same engine as the bot's in-chat bridge. Sign-in uses a one-time link from the bot (valid 10 minutes, kept only in that browser tab, ending after an hour without use); you get a Telegram alert each time, with a button to sign out everywhere.
-- **Telegram bot: custodial.** The bot creates and holds a wallet for you so it can trade on your behalf (including TP/SL and other automatic orders). The key is stored encrypted. You can export it at any time, protected by your Wallet Password, and use it in any standard wallet. You are never locked in. The bot has no Terms of Use or Privacy Policy of its own yet; the website's terms describe the non-custodial website and do not cover the bot.
+- **Telegram bot: custodial.** The bot creates and holds a wallet for you so it can trade on your behalf (including TP/SL and other automatic orders). The key is stored encrypted and locked by a separate key vault. You can export it at any time, protected by your Wallet Password, and use it in any standard wallet. You are never locked in. The bot has no Terms of Use or Privacy Policy of its own yet; the website's terms describe the non-custodial website and do not cover the bot.
 
 ## Website and backend
 
@@ -73,7 +73,7 @@ If anything does not match, the website stops with a safety message and never as
 
 ## Telegram bot
 
-**Wallet key protection.** Private keys are encrypted at rest with authenticated encryption (AES-256-GCM), using a key derived per user from one server secret. Keys are decrypted only in memory, at the moment a transaction is signed, and are never stored or logged in plain text. Your Wallet Password guards export, withdrawals and trading after a break; it does not encrypt the key.
+**Wallet key protection.** Each wallet key is encrypted (AES-256-GCM) with its own random data key, and that data key is locked by a separate key vault on Cloudflare that only the running bot can ask. While the move to the vault settles, an older encrypted copy of each key, protected by the bot's own server secret, is kept as a fallback; it will be removed later. Keys are decrypted only in memory, at the moment a transaction is signed, and are never stored or logged in plain text. Your Wallet Password guards export, withdrawals and trading after a break; it does not encrypt the key.
 
 **Transaction safety.** Swaps go only through a fixed, trusted on-chain router. Slippage is capped (0.5%, 1% or 3%), every trade enforces a minimum output, and every transaction carries a short deadline so it cannot be executed late.
 

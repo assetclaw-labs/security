@@ -32,9 +32,9 @@ quantum threat is a future one, and we are preparing for it now.
 
 - **No key store on the website.** The website and agent API keep no user
   private keys, so the "steal the keys later" attack does not apply to them.
-  The Telegram bot does store keys, encrypted with AES-256-GCM, which keeps a
-  safe margin against quantum attacks; its main risk is ordinary theft, covered
-  in [SECURITY.md](SECURITY.md).
+  The Telegram bot does store keys, encrypted with AES-256-GCM and locked by a
+  separate key vault, which keeps a safe margin against quantum attacks; its
+  main risk is ordinary theft, covered in [SECURITY.md](SECURITY.md).
 
 - **Signature-agile by design.** AssetClaw builds *ready-to-sign* transactions and
   hands them to the user's or agent's own wallet, which signs with whatever scheme
