@@ -1,6 +1,6 @@
 # Post-Quantum Security Posture
 
-_Last reviewed: 2026-12-10._
+_Last reviewed: 2026-12-15._
 
 AssetClaw does **not** claim to be "quantum-proof." Any non-custodial DeFi
 application ultimately rests on the signature schemes of the blockchains it
@@ -15,8 +15,10 @@ quantum threat is a future one, and we are preparing for it now.
 
 - **Blockchain account signatures (ECDSA).** This is the largest theoretical
   quantum exposure for any on-chain application, and it is a chain-level problem,
-  not an application one. AssetClaw is **non-custodial**: it holds no keys and
-  does not control the signing scheme. Ethereum and other chains are addressing
+  not an application one. AssetClaw's website and agent API are
+  **non-custodial**: they hold no keys and do not control the signing scheme.
+  The Telegram bot is the exception: it holds each user's wallet key, encrypted
+  at rest, so those wallets share the same ECDSA exposure as any wallet. Ethereum and other chains are addressing
   this through *signature agility* (account abstraction), letting individual
   accounts adopt a post-quantum scheme without a protocol-wide migration. We
   inherit this as wallets and accounts adopt it.
@@ -28,9 +30,11 @@ quantum threat is a future one, and we are preparing for it now.
 
 ## Why we are well-positioned
 
-- **No key honeypot.** Because AssetClaw is non-custodial, there is no store of
-  user private keys for a future quantum attacker to harvest. The "steal the keys
-  later" attack simply does not apply to us.
+- **No key store on the website.** The website and agent API keep no user
+  private keys, so the "steal the keys later" attack does not apply to them.
+  The Telegram bot does store keys, encrypted with AES-256-GCM and locked by a
+  separate key vault, which keeps a safe margin against quantum attacks; its
+  main risk is ordinary theft, covered in [SECURITY.md](SECURITY.md).
 
 - **Signature-agile by design.** AssetClaw builds *ready-to-sign* transactions and
   hands them to the user's or agent's own wallet, which signs with whatever scheme
@@ -50,9 +54,10 @@ quantum threat is a future one, and we are preparing for it now.
 
 ## In one line
 
-Non-custodial — no stored keys to harvest — with post-quantum TLS in transit, and
-signature-agile by design, ready to inherit chain-level post-quantum signatures as
-they ship.
+A non-custodial website and API — no stored keys to harvest there — with
+post-quantum TLS in transit, and signature-agile by design, ready to inherit
+chain-level post-quantum signatures as they ship. The Telegram bot holds users'
+keys, encrypted, as described in SECURITY.md.
 
 ---
 
